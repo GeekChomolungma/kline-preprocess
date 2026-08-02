@@ -7,11 +7,15 @@ from .base import Strategy
 from .st_vol_band_reversal import STRATEGY as ST_VOL_BAND_REVERSAL
 from .st_vrb_clean import STRATEGY as ST_VRB_CLEAN
 from .st_vrb_enhanced import STRATEGY as ST_VRB_ENHANCED
+from .st_vrb_s1b1_confirmed_s2b2_constrained import (
+    STRATEGY as ST_VRB_S1B1_CONFIRMED_S2B2_CONSTRAINED,
+)
 
 STRATEGY_REGISTRY: dict[str, Strategy] = {
     ST_VOL_BAND_REVERSAL.name: ST_VOL_BAND_REVERSAL,
     ST_VRB_CLEAN.name: ST_VRB_CLEAN,
     ST_VRB_ENHANCED.name: ST_VRB_ENHANCED,
+    ST_VRB_S1B1_CONFIRMED_S2B2_CONSTRAINED.name: ST_VRB_S1B1_CONFIRMED_S2B2_CONSTRAINED,
 }
 
 

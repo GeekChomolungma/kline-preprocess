@@ -213,6 +213,20 @@ python -m optimize.sweeps.st_vrb_enhanced.profit_loss
 python -m optimize.sweeps.st_vrb_enhanced.st
 ```
 
+For the confirmed/constrained ST+VRB strategy, use:
+
+```bash
+python -m optimize.sweeps.st_vrb_s1b1_confirmed_s2b2_constrained.touch
+python -m optimize.sweeps.st_vrb_s1b1_confirmed_s2b2_constrained.profit_loss
+python -m optimize.sweeps.st_vrb_s1b1_confirmed_s2b2_constrained.st
+```
+
+Its `touch.py` sweep searches `st_touch_pct`, `vrb_touch_pct`, and
+`bs2_vrb_touch_pct` together. The full 3D search result is saved as one CSV; the PNGs are rendered
+as readable 2D slices grouped by `bs2_vrb_touch_pct`, plus best-by-bs2 curves and top-N rankings.
+`bs2_constraint.py` remains useful as a smaller diagnostic sweep when you only want to inspect the
+B2/S2 constraint against one other threshold.
+
 To sweep a different strategy, copy whichever script matches your case (indicator params swept vs.
 signal-only params swept) into `optimize/sweeps/{strategy_name}/` and adapt `INPUT_FILE` / fixed
 params / `PARAM_GRID` / metrics.
@@ -264,6 +278,14 @@ Ported from `pine_files/strategy/st_vrb_enhanced.txt`. It keeps the same paramet
 `st_vrb_clean`, but resolves each bar through one ordered branch only: B1, S1, B2, S2, B3, S3,
 stop-loss, then take-profit. B/S signals take priority over risk exits, B3/S3 remain close-only, and
 the stop/take-profit reference price is reset from the signal bar's close for B1/B2/S1/S2.
+
+### st_vrb_s1b1_confirmed_s2b2_constrained
+
+Ported from `pine_files/strategy/st_vrb_S1B1_confirmed_S2B2_constrained.txt`. It starts from
+`st_vrb_enhanced`, then delays B1/S1 until the next bar confirms the move (`high > high[1]` for B1,
+`low < low[1]` for S1). B2/S2 are constrained by a new `bs2_vrb_touch_pct`: B2 is skipped near the
+upper VRB boundary, and S2 is skipped near the lower VRB boundary. Signal-only sweeps for this
+strategy use two lookback bars so the first reported bar can still see the previous raw B1/S1 setup.
 
 ---
 
