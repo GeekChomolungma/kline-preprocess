@@ -5,29 +5,28 @@ Grid search over st_vrb_enhanced's two touch thresholds
     python -m optimize.sweeps.st_vrb_enhanced.touch
 """
 
-from pathlib import Path
-
 from datasource.kline_loader import load_and_standardize_kline
 from optimize.date_window import slice_with_lookback
 from optimize.grid_search import run_grid_search
+from optimize.sweeps.env_config import env_optional_date, env_path
 from optimize.visualize import plot_heatmap
 from strategy import build_enriched, get_strategy
 
-INPUT_FILE = Path("market_info/zec/ZECUSDT_4h_Binance.csv")
-OUTPUT_DIR = Path("output/optimize/st_vrb_enhanced/touch/zec")
+INPUT_FILE = env_path("CBT_INPUT_FILE", "market_info/zec/ZECUSDT_4h_Binance.csv")
+OUTPUT_DIR = env_path("CBT_OUTPUT_DIR", "output/optimize/st_vrb_enhanced/touch/zec")
 
-START_DATE = "2026-04-05"
-END_DATE = None
+START_DATE = env_optional_date("CBT_START_DATE", "2026-04-01")
+END_DATE = env_optional_date("CBT_END_DATE", None)
 
 FIXED_OVERRIDES = {
-    "st_length": 24,
-    "st_factor": 5.0,
+    "st_length": 12,
+    "st_factor": 4.5,
     "vb_length": 24,
-    "vb_mult": 2.5,
+    "vb_mult": 2,
     "vb_atr_mult": 1,
     "use_short": True,
-    "take_profit_pct": 0.05,
-    "stop_loss_pct": 0.03,
+    "take_profit_pct": 0.06,
+    "stop_loss_pct": 0.015,
 }
 
 PARAM_GRID = {

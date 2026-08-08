@@ -156,8 +156,14 @@ pip install -r requirements.txt
 
 ### 2. Prepare input data
 
-Place Binance K-line CSV files under `market_info/{symbol}/`, e.g. `market_info/btc/BTCUSDT_1d_Binance.csv`.
-Each CSV must contain: `starttime`, `open`, `high`, `low`, `close`, `volume`, `symbol`, `interval`.
+Place K-line CSV files under `market_info/{symbol}/`, e.g. `market_info/btc/BTCUSDT_1d_Binance.csv`.
+The loader currently accepts:
+
+- Binance-style CSVs with `starttime`, `open`, `high`, `low`, `close`, `volume`, `symbol`, `interval`.
+- MetaTrader-style tab-separated CSVs like `market_info/Commodities/xau/XAUUSD_H1_201801020100_202607240600.csv`
+  with `<DATE>`, `<TIME>`, `<OPEN>`, `<HIGH>`, `<LOW>`, `<CLOSE>`, `<TICKVOL>`, `<VOL>`, `<SPREAD>`.
+  For these files, `symbol` and `interval` are inferred from the filename, and `<TICKVOL>` is used
+  as `volume` when `<VOL>` is empty/zero.
 
 ### 3. Run a strategy backtest
 
@@ -212,6 +218,20 @@ python -m optimize.sweeps.st_vrb_enhanced.touch
 python -m optimize.sweeps.st_vrb_enhanced.profit_loss
 python -m optimize.sweeps.st_vrb_enhanced.st
 ```
+
+Those scripts default to the existing ZEC 4h file, but can be pointed at another market/date window
+without editing source:
+
+```powershell
+$env:CBT_INPUT_FILE="market_info/Commodities/xau/XAUUSD_H1_201801020100_202607240600.csv"
+$env:CBT_OUTPUT_DIR="output/optimize/st_vrb_enhanced/touch/xau-h1"
+$env:CBT_START_DATE="2018-01-02"
+$env:CBT_END_DATE="2026-07-24"
+python -m optimize.sweeps.st_vrb_enhanced.touch
+```
+
+Use the same environment variables for `profit_loss` and `st`, changing `CBT_OUTPUT_DIR` to keep
+results separated by sweep type.
 
 For the confirmed/constrained ST+VRB strategy, use:
 

@@ -5,20 +5,19 @@ Grid search over st_vrb_enhanced's SuperTrend params
     python -m optimize.sweeps.st_vrb_enhanced.st
 """
 
-from pathlib import Path
-
 import pandas as pd
 
 from datasource.kline_loader import load_and_standardize_kline
 from optimize.grid_search import run_grid_search
+from optimize.sweeps.env_config import env_optional_date, env_path
 from optimize.visualize import plot_heatmap
 from strategy import get_strategy
 
-INPUT_FILE = Path("market_info/zec/ZECUSDT_4h_Binance.csv")
-OUTPUT_DIR = Path("output/optimize/st_vrb_enhanced/st/zec")
+INPUT_FILE = env_path("CBT_INPUT_FILE", "market_info/zec/ZECUSDT_4h_Binance.csv")
+OUTPUT_DIR = env_path("CBT_OUTPUT_DIR", "output/optimize/st_vrb_enhanced/st/zec")
 
-START_DATE = "2026-04-05"
-END_DATE = None
+START_DATE = env_optional_date("CBT_START_DATE", "2026-04-05")
+END_DATE = env_optional_date("CBT_END_DATE", None)
 
 FIXED_OVERRIDES = {
     "vb_length": 24,
